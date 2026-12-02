@@ -103,8 +103,18 @@ local function MakeWeapon(def)
 
     -- Дорогое оружие при 0% остаётся, но им нельзя пользоваться до ремонта
     local function onbroken(inst)
+        local owner = inst.components.inventoryitem.owner
         -- сломанную пушку в руку не взять, и её окно больше не открыть: патроны отдаём сразу
-        ReturnAmmo(inst, inst.components.inventoryitem.owner)
+        ReturnAmmo(inst, owner)
+        if owner ~= nil and inst.components.equippable ~= nil and inst.components.equippable:IsEquipped() then
+            local inv = owner.components.inventory
+            if inv ~= nil then
+                local item = inv:Unequip(EQUIPSLOTS.HANDS)
+                if item ~= nil then
+                    inv:GiveItem(item)
+                end
+            end
+        end
         inst.components.spellgun:OnUnequip()
         DisableEquip(inst)
         inst:AddTag("broken")

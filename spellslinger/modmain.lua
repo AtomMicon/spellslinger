@@ -32,7 +32,7 @@ TUNING.SPELLGUN_FIRE_SLOW    = GetModConfigData("fire_slow") or "stop"
 TUNING.SPELLGUN_MELEE_DAMAGE = 17 -- удар прикладом (ЛКМ без прицеливания), прочность не тратит
 
 -- Диагностика: пишет шаги в client_log.txt / server_log.txt с префиксом [Spellslinger]
-TUNING.SPELLGUN_DEBUG = GetModConfigData("debug") ~= false
+TUNING.SPELLGUN_DEBUG = GetModConfigData("debug") == true
 local function Log(...)
     if TUNING.SPELLGUN_DEBUG then
         print("[Spellslinger]", ...)
@@ -559,6 +559,21 @@ local function HasWorldRightAction(player)
     return act ~= nil and act.target ~= nil
 end
 
+local function CanStartAimClick(player)
+    if player == nil or GetClientGun(player) == nil or HasWorldRightAction(player) then
+        return false
+    end
+    local pc = player.components.playercontroller
+    if pc ~= nil and (pc.placer_recipe ~= nil or pc.deployplacer ~= nil) then
+        return false
+    end
+    local inv = player.replica.inventory
+    if inv ~= nil and inv:GetActiveItem() ~= nil then
+        return false
+    end
+    return true
+end
+
 -- ПКМ с огнестрелом в руках = прицеливание; ЛКМ во время прицеливания = выстрел
 AddComponentPostInit("playercontroller", function(self)
     local _OnRightClick = self.OnRightClick
@@ -566,11 +581,7 @@ AddComponentPostInit("playercontroller", function(self)
         if self.inst == ThePlayer then
             if not down then
                 AimStop("RMB up (controller)")
-            elseif GetClientGun(self.inst) ~= nil
-                and not HasWorldRightAction(self.inst)
-                and self.placer_recipe == nil
-                and self.deployplacer == nil
-                and self.inst.replica.inventory:GetActiveItem() == nil then
+            elseif CanStartAimClick(self.inst) then
                 mouse_down[MOUSEBUTTON_RIGHT] = true
                 AimStart("playercontroller")
                 return -- не даём сработать обычному действию ПКМ
@@ -610,7 +621,7 @@ TheInput:AddMouseButtonHandler(function(button, down, x, y)
     end
     if not CanUseInput() or TheInput:GetHUDEntityUnderMouse() ~= nil then return end
     if button == MOUSEBUTTON_RIGHT then
-        if GetClientGun(ThePlayer) ~= nil and not HasWorldRightAction(ThePlayer) then
+        if CanStartAimClick(ThePlayer) then
             AimStart("raw mouse")
         end
     elseif aim.active then

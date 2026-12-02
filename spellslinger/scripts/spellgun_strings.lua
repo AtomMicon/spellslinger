@@ -33,7 +33,7 @@ L.ru =
             quotes =
             {
                 WILLOW = "Маленькое И горючее. Мой типаж.",
-                WICKERBOTTOM = "Селитра, уголь и камень. Косметикой это не назовёшь.",
+                WICKERBOTTOM = "Селитра, уголь и камень. Примитивно, но действенно.",
                 WX78 = "НИЗКОСОРТНОЕ ВЗРЫВНОЕ ЯДРО. СОЙДЁТ",
             },
         },
@@ -96,7 +96,7 @@ L.ru =
             {
                 WALTER = "Вот ЭТО настоящий револьвер первопроходца!",
                 WX78 = "ОРУЖИЕ С ШЕСТЕРНЯМИ. НАКОНЕЦ ЧТО-ТО СО ВКУСОМ",
-                WICKERBOTTOM = "Шестерни, схемы и доска. Изобретательность на бюджете.",
+                WICKERBOTTOM = "Шестерни, схемы и доска. Инженерная смекалка при скромном бюджете.",
                 WAXWELL = "Часовой механизм в деревянной рукояти. Кто-то читал мои записи.",
             },
         },
@@ -122,7 +122,7 @@ L.ru =
             {
                 WALTER = "Целься в луну, Воби! Даже если промажем, попадём... во всё остальное.",
                 WICKERBOTTOM = "Лунное стекло даёт на редкость ровный ствол.",
-                WAXWELL = "Фу. Он на меня светится.",
+                WAXWELL = "Фу. Он светит прямо на меня.",
                 WORMWOOD = "Длинная светлая палка. Бьёт далеко. Бьёт насквозь.",
                 WX78 = "ЛУННЫЙ ПРИБОР ТОЧНОСТИ. НЕ СМОТРЕТЬ В СТВОЛ",
             },
@@ -166,7 +166,7 @@ L.zh =
         },
         spellgun_ammo_shadow =
         {
-            name = "暗中一枪",
+            name = "暗影弹",
             recipe_desc = "瞄不瞄准无所谓，响就够了。",
             describe = "值得一试。准确地说，值得试一打。",
             quotes =
@@ -191,7 +191,7 @@ L.zh =
         spellgun_handcannon =
         {
             name = "猪猪炮筒",
-            recipe_desc = "把培根带回家。然后炸了它。",
+            recipe_desc = "又响亮，又粗暴，还很有猪味。",
             describe = "真是轰动一时。真的就一时。",
             quotes =
             {
@@ -281,7 +281,7 @@ L.fr =
         },
         spellgun_ammo_shadow =
         {
-            name = "Tir à l'aveuglette",
+            name = "Balles d'ombre",
             recipe_desc = "Viser est facultatif. Le bruit, non.",
             describe = "Ça vaut le coup. Une douzaine de coups, même.",
             quotes =
@@ -306,7 +306,7 @@ L.fr =
         spellgun_handcannon =
         {
             name = "Canon à lard",
-            recipe_desc = "Ramène le bacon. Puis fais-le sauter.",
+            recipe_desc = "Gros calibre, parfum de lard. Fais tout sauter.",
             describe = "Un succès détonant. Bref.",
             quotes =
             {
@@ -325,7 +325,7 @@ L.fr =
             quotes =
             {
                 WALTER = "Ça, c'est une vraie arme de pionnier !",
-                WX78 = "UNE ARME À ENGRENAGES. ENFIN QUELQUE CHOSE DE GOÛT",
+                WX78 = "UNE ARME À ENGRENAGES. ENFIN QUELQUE CHOSE QUI A DU GOÛT",
                 WICKERBOTTOM = "Engrenages, circuits et une planche. L'ingéniosité à petit prix.",
                 WAXWELL = "Un mécanisme d'horlogerie dans une crosse en bois. Quelqu'un a lu mes notes.",
             },
@@ -361,8 +361,7 @@ L.fr =
 }
 
 ---------------------------------------------------------------------------
--- Португальский (Португалия). В игре один португальский — бразильский (код "pt"),
--- он тоже получает эти тексты.
+-- Португальский (бразильский — официальный португальский в DST).
 L.pt =
 {
     msg =
@@ -374,38 +373,38 @@ L.pt =
     {
         spellgun_ammo_powder =
         {
-            name = "Borla de pólvora",
-            recipe_desc = "Não é daquelas para empoar o nariz.",
+            name = "Almofadinha de pólvora",
+            recipe_desc = "Não é daquelas de passar no nariz.",
             describe = "Fofinha? Não. Explosiva? Muito.",
             quotes =
             {
-                WILLOW = "Fofa E inflamável. O meu género.",
+                WILLOW = "Fofa E inflamável. Bem o meu tipo.",
                 WICKERBOTTOM = "Salitre, carvão e pedra. Nada de cosmético.",
-                WX78 = "BOLINHA DE BUM DE SEGUNDA. SERVE",
+                WX78 = "BOLINHA EXPLOSIVA DE SEGUNDA. SERVE",
             },
         },
         spellgun_ammo_brass =
         {
-            name = "Pregos de latão",
-            recipe_desc = "Hora de ir ao que interessa.",
+            name = "Balas de latão",
+            recipe_desc = "Hora de ir direto ao ponto.",
             describe = "Vamos direto ao assunto.",
             quotes =
             {
-                WALTER = "Brilhantes! A mãe disse para nunca meter disto na boca.",
-                WAXWELL = "Ouro desperdiçado em balas. Bem ao meu estilo.",
+                WALTER = "Brilhantes! Minha mãe disse para nunca colocar isso na boca.",
+                WAXWELL = "Ouro desperdiçado em balas. Bem o meu estilo.",
                 WOLFGANG = "Balinhas brilhantes. Wolfgang tem dedinhos brilhantes para elas!",
             },
         },
         spellgun_ammo_shadow =
         {
-            name = "Tiro no escuro",
-            recipe_desc = "Apontar é opcional. O barulho não.",
+            name = "Balas sombrias",
+            recipe_desc = "Mirar é opcional. O barulho, não.",
             describe = "Vale a tentativa. Uma dúzia delas, aliás.",
             quotes =
             {
                 WAXWELL = "Combustível e fúria. Duas das minhas coisas preferidas.",
                 WENDY = "No fundo, cada tiro é um tiro no escuro.",
-                WILLOW = "Sussurram quando as carregamos. Malcriadas.",
+                WILLOW = "Elas sussurram quando a gente carrega. Mal-educadas.",
             },
         },
         spellgun_ammo_lunar =
@@ -416,21 +415,21 @@ L.pt =
             quotes =
             {
                 WICKERBOTTOM = "Um invólucro de vidro lunar. Deliciosamente instável.",
-                WAXWELL = "Vou disparar. Recuso-me a gostar.",
+                WAXWELL = "Vou atirar. Me recuso a gostar.",
                 WORMWOOD = "Pedrinha brilhante. Faz zum.",
             },
         },
         spellgun_handcannon =
         {
             name = "Canhão de toucinho",
-            recipe_desc = "Traz o bacon para casa. Depois rebenta com ele.",
+            recipe_desc = "Barulhento, bruto e bem porco. Vai pelos ares.",
             describe = "Um verdadeiro estouro. Curto.",
             quotes =
             {
-                WALTER = "Woby, tapa os ouvidos!",
+                WALTER = "Woby, tampa os ouvidos!",
                 WOLFGANG = "Tubo pequeno faz barulho grande! Wolfgang aprova.",
                 WX78 = "PRIMITIVO. BARULHENTO. ACEITÁVEL",
-                WICKERBOTTOM = "Uma aplicação bastante tosca das artes pirotécnicas.",
+                WICKERBOTTOM = "Uma aplicação bastante grosseira das artes pirotécnicas.",
                 WILLOW = "Um isqueiro com ambição.",
             },
         },
@@ -441,37 +440,37 @@ L.pt =
             describe = "Não para de girar.",
             quotes =
             {
-                WALTER = "ISTO sim é uma arma de pioneiro a sério!",
-                WX78 = "UMA ARMA COM ENGRENAGENS. FINALMENTE ALGO COM GOSTO",
-                WICKERBOTTOM = "Engrenagens, circuitos e uma tábua. Engenho com pouco dinheiro.",
-                WAXWELL = "Um mecanismo de relojoaria numa coronha de madeira. Alguém leu as minhas notas.",
+                WALTER = "ISSO sim é uma arma de desbravador de verdade!",
+                WX78 = "UMA ARMA COM ENGRENAGENS. FINALMENTE ALGO DE BOM GOSTO",
+                WICKERBOTTOM = "Engrenagens, circuitos e uma tábua. Engenhosidade econômica.",
+                WAXWELL = "Um mecanismo de relojoaria numa coronha de madeira. Alguém leu minhas anotações.",
             },
         },
         spellgun_repeater =
         {
             name = "Tagarela Umbral",
-            recipe_desc = "Tem muito para dizer, e di-lo muito depressa.",
+            recipe_desc = "Tem muito a dizer, e diz bem rápido.",
             describe = "Nunca se cala. Eu também não, suponho.",
             quotes =
             {
                 WAXWELL = "Aquelas sombras nunca souberam ouvir.",
                 WENDY = "Primeiro sussurra. Depois grita.",
-                WILLOW = "Ui, zumbe quando está zangada.",
+                WILLOW = "Opa, ela zumbe quando fica brava.",
                 WX78 = "CADÊNCIA DE TIRO: EXCELENTE. PERDA DE SANIDADE: IRRELEVANTE",
             },
         },
         spellgun_lunarrifle =
         {
             name = "Tiro à Lua",
-            recipe_desc = "Aponta à lua. Acerta em tudo pelo caminho.",
+            recipe_desc = "Mire na lua. Acerte em tudo pelo caminho.",
             describe = "Uma aposta louca. Mas certeira.",
             quotes =
             {
-                WALTER = "Aponta à lua, Woby! Mesmo que falhemos, acertamos... em tudo o resto.",
-                WICKERBOTTOM = "O vidro lunar faz um cano notavelmente direito.",
-                WAXWELL = "Credo. Está a brilhar para mim.",
-                WORMWOOD = "Pau comprido e brilhante. Vai longe. Vai através.",
-                WX78 = "INSTRUMENTO LUNAR DE PRECISÃO. NÃO OLHAR PARA O CANO",
+                WALTER = "Mira na lua, Woby! Mesmo se a gente errar, acerta... todo o resto.",
+                WICKERBOTTOM = "O vidro lunar faz um cano notavelmente reto.",
+                WAXWELL = "Credo. Está brilhando para mim.",
+                WORMWOOD = "Pau comprido e brilhante. Vai longe. Atravessa tudo.",
+                WX78 = "INSTRUMENTO LUNAR DE PRECISÃO. NÃO OLHAR DENTRO DO CANO",
             },
         },
     },

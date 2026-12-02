@@ -170,7 +170,7 @@ function SpellGun:ScheduleDecay()
 end
 
 -- Вызывается пулей этого оружия при попадании (killed — цель умерла от этого попадания)
-function SpellGun:OnBulletHit(owner, target, killed)
+function SpellGun:OnBulletHit(owner, target, killed, is_epic)
     local def = self.def
     local st = def.stack
     if st ~= nil then
@@ -182,7 +182,8 @@ function SpellGun:OnBulletHit(owner, target, killed)
         self:ScheduleDecay()
     end
     if killed and owner ~= nil and owner:IsValid() and owner.components.sanity ~= nil then
-        local delta = target:HasTag("epic") and def.sanity_kill_boss or def.sanity_kill
+        local epic = is_epic ~= nil and is_epic or (target ~= nil and target:IsValid() and target:HasTag("epic"))
+        local delta = epic and def.sanity_kill_boss or def.sanity_kill
         if delta ~= nil then
             owner.components.sanity:DoDelta(delta)
         end
@@ -250,7 +251,9 @@ end
 
 function SpellGun:StartAim(owner)
     if self.aiming then return end
-    self:ClearAimLinger(false) -- множитель скорости тот же, его сразу перезапишет прицел
+    -- Если шлейф замедления висел на другом игроке, снимаем его сразу;
+    -- на том же игроке множитель сразу перезапишется прицелом.
+    self:ClearAimLinger(self.lingerowner ~= owner)
     self.aiming = true
     self.aimer = owner
     self.aimstart = GetTime()
@@ -303,6 +306,9 @@ end
 function SpellGun:ApplyFireSlow(owner)
     local def = self:Stats(owner)
     if def.fire_move_mult == nil or owner.components.locomotor == nil then return end
+    if self.fireslowowner ~= nil and self.fireslowowner ~= owner then
+        self:ClearFireSlow()
+    end
     owner.components.locomotor:SetExternalSpeedMultiplier(self.inst, FIRE_SPEED_KEY, def.fire_move_mult)
     self.fireslowowner = owner
     if self.fireslowtask ~= nil then

@@ -47,6 +47,7 @@ end
 local function OnHit(inst, target)
     inst.hit[target] = true
     local def = inst.def
+    local is_epic = target:HasTag("epic")
 
     local mult = (TUNING.SPELLGUN_DAMAGE ~= nil and TUNING.SPELLGUN_DAMAGE[def.id] or 1) * (inst.dmgmult or 1)
     if def.bonus_vs ~= nil and target:HasTag(def.bonus_vs) then
@@ -68,8 +69,9 @@ local function OnHit(inst, target)
     -- разгон и рассудок за убийство (пушка могла сломаться, пока пуля летела)
     local gun = inst.gun
     if gun ~= nil and gun:IsValid() and gun.components.spellgun ~= nil then
-        local killed = target:IsValid() and target.components.health ~= nil and target.components.health:IsDead()
-        gun.components.spellgun:OnBulletHit(inst.owner, target, killed)
+        local killed = (not target:IsValid())
+            or (target.components.health ~= nil and target.components.health:IsDead())
+        gun.components.spellgun:OnBulletHit(inst.owner, target, killed, is_epic)
     end
 
     local fx = SpawnPrefab("impact")
@@ -83,18 +85,51 @@ local function OnHit(inst, target)
     end
 end
 
+-- Ближайшая точка на отрезке полёта пули (ax, az)-(bx, bz) к центру цели (px, pz).
+-- Возвращает квадрат расстояния и параметр t в [0..1] вдоль отрезка.
+local function SegmentPointDistSq(ax, az, bx, bz, px, pz)
+    local dx, dz = bx - ax, bz - az
+    local len_sq = dx * dx + dz * dz
+    local t = 0
+    if len_sq > 0 then
+        t = math.max(0, math.min(1, ((px - ax) * dx + (pz - az) * dz) / len_sq))
+    end
+    local cx, cz = ax + dx * t, az + dz * t
+    local ex, ez = px - cx, pz - cz
+    return ex * ex + ez * ez, t
+end
+
 local function CheckHit(inst)
     if inst.owner == nil or not inst.owner:IsValid() then
         inst:Remove()
         return
     end
     local x, y, z = inst.Transform:GetWorldPosition()
-    local ents = TheSim:FindEntities(x, 0, z, SEARCH_RADIUS, MUST_TAGS, CANT_TAGS)
+    local px, pz = inst._prev_x or x, inst._prev_z or z
+    inst._prev_x, inst._prev_z = x, z
+
+    local mx, mz = (px + x) * 0.5, (pz + z) * 0.5
+    local step = math.sqrt((x - px) * (x - px) + (z - pz) * (z - pz))
+    local ents = TheSim:FindEntities(mx, 0, mz, SEARCH_RADIUS + step * 0.5, MUST_TAGS, CANT_TAGS)
+    local hits
     for _, target in ipairs(ents) do
         if target:IsValid() and IsValidTarget(inst, target) then
+            local tx, ty, tz = target.Transform:GetWorldPosition()
             local r = HIT_RADIUS + target:GetPhysicsRadius(0)
-            if target:GetDistanceSqToPoint(x, 0, z) <= r * r then
-                OnHit(inst, target)
+            local dist_sq, t = SegmentPointDistSq(px, pz, x, z, tx, tz)
+            if dist_sq <= r * r then
+                if hits == nil then hits = {} end
+                table.insert(hits, { target = target, t = t })
+            end
+        end
+    end
+    if hits ~= nil then
+        if #hits > 1 then
+            table.sort(hits, function(a, b) return a.t < b.t end)
+        end
+        for _, h in ipairs(hits) do
+            if h.target:IsValid() then
+                OnHit(inst, h.target)
                 if not inst:IsValid() then
                     return
                 end
