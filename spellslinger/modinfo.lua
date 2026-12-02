@@ -15,7 +15,7 @@ Forge guns don't break for good: fix them with a repair kit.
 Mouse and keyboard only, no gamepad support yet.
 ]]
 author = "Atom Micon"
-version = "1.0.1"
+version = "1.0.2"
 
 icon_atlas = "modicon.xml"
 icon = "modicon.tex"
