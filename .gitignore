@@ -1,0 +1,5 @@
+# vanilla Klei art extracted for reference: not ours to publish
+art/reference/
+# build output
+dist/
+node_modules/

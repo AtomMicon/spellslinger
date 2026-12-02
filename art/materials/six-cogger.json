@@ -1,0 +1,48 @@
+{
+  "build": "swap_spellgun_revolver",
+  "out": "../../spellslinger/anim/swap_spellgun_revolver.zip",
+  "bank": "spellgun_revolver",
+  "symbols": {
+    "swap_spellgun_revolver": [
+      {
+        "frame": 0,
+        "dur": 9,
+        "image": "six-cogger.png",
+        "pivot": "six-cogger_pivot.png",
+        "scale": 1.2
+      }
+    ],
+    "swap_spellgun_revolver_aim": [
+      {
+        "frame": 0,
+        "dur": 9,
+        "image": "six-cogger.png",
+        "pivot": "six-cogger_pivot.png",
+        "rotate": -22,
+        "scale": 1.2
+      }
+    ],
+    "spellgun_revolver_ground": [
+      {
+        "frame": 0,
+        "dur": 1,
+        "image": "six-cogger_ground.png",
+        "pivot": "six-cogger_ground_pivot.png"
+      }
+    ]
+  },
+  "anims": [
+    {
+      "name": "idle",
+      "symbol": "spellgun_revolver_ground"
+    }
+  ],
+  "icons": [
+    {
+      "image": "six-cogger_icon.png",
+      "out": "../../spellslinger/images/inventoryimages/spellgun_revolver",
+      "size": 64,
+      "fit": true
+    }
+  ]
+}

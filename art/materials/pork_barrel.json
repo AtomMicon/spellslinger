@@ -1,0 +1,22 @@
+{
+  "build": "swap_spellgun_handcannon",
+  "out": "../../spellslinger/anim/swap_spellgun_handcannon.zip",
+  "bank": "spellgun_handcannon",
+  "symbols": {
+    "swap_spellgun_handcannon": [
+      { "frame": 0, "dur": 9, "image": "pork_barrel.png", "pivot": "pork_barrel_pivot.png" }
+    ],
+    "swap_spellgun_handcannon_aim": [
+      { "frame": 0, "dur": 9, "image": "pork_barrel.png", "pivot": "pork_barrel_pivot.png", "rotate": -22 }
+    ],
+    "spellgun_handcannon_ground": [
+      { "frame": 0, "dur": 1, "image": "pork_barel_ground.png", "pivot": "pork_barel_ground_pivot.png" }
+    ]
+  },
+  "anims": [
+    { "name": "idle", "symbol": "spellgun_handcannon_ground" }
+  ],
+  "icons": [
+    { "image": "pork_barel_icon.png", "out": "../../spellslinger/images/inventoryimages/spellgun_handcannon", "size": 64 }
+  ]
+}

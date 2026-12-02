@@ -1,0 +1,6 @@
+{
+  "symbols": {},
+  "icons": [
+    { "image": "preview.png", "out": "../../spellslinger/modicon", "size": 128 }
+  ]
+}

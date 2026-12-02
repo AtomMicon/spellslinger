@@ -1,0 +1,222 @@
+{
+  "build": "spellgun_ammo_shadow",
+  "out": "../../spellslinger/anim/spellgun_ammo_shadow.zip",
+  "bank": "spellgun_ammo_shadow",
+  "symbols": {
+    "spellgun_ammo_shadow_ground": [
+      {
+        "frame": 0,
+        "dur": 1,
+        "image": "dark_shot_icon.png",
+        "pivot": "98,177"
+      }
+    ],
+    "spellgun_ammo_shadow_bullet": [
+      {
+        "frame": 0,
+        "dur": 1,
+        "image": "dark_shot_particle.png",
+        "pivot": "103,96.5",
+        "rotate": 90
+      },
+      {
+        "frame": 1,
+        "dur": 1,
+        "image": "dark_shot_particle.png",
+        "pivot": "103,96.5",
+        "rotate": 60
+      },
+      {
+        "frame": 2,
+        "dur": 1,
+        "image": "dark_shot_particle.png",
+        "pivot": "103,96.5",
+        "rotate": 30
+      },
+      {
+        "frame": 3,
+        "dur": 1,
+        "image": "dark_shot_particle.png",
+        "pivot": "103,96.5",
+        "rotate": 0
+      },
+      {
+        "frame": 4,
+        "dur": 1,
+        "image": "dark_shot_particle.png",
+        "pivot": "103,96.5",
+        "rotate": -30
+      },
+      {
+        "frame": 5,
+        "dur": 1,
+        "image": "dark_shot_particle.png",
+        "pivot": "103,96.5",
+        "rotate": -60
+      },
+      {
+        "frame": 6,
+        "dur": 1,
+        "image": "dark_shot_particle.png",
+        "pivot": "103,96.5",
+        "rotate": -90
+      },
+      {
+        "frame": 7,
+        "dur": 1,
+        "image": "dark_shot_particle.png",
+        "pivot": "103,96.5",
+        "rotate": -120
+      },
+      {
+        "frame": 8,
+        "dur": 1,
+        "image": "dark_shot_particle.png",
+        "pivot": "103,96.5",
+        "rotate": -150
+      },
+      {
+        "frame": 9,
+        "dur": 1,
+        "image": "dark_shot_particle.png",
+        "pivot": "103,96.5",
+        "rotate": -180
+      },
+      {
+        "frame": 10,
+        "dur": 1,
+        "image": "dark_shot_particle.png",
+        "pivot": "103,96.5",
+        "rotate": -210
+      },
+      {
+        "frame": 11,
+        "dur": 1,
+        "image": "dark_shot_particle.png",
+        "pivot": "103,96.5",
+        "rotate": -240
+      }
+    ]
+  },
+  "anims": [
+    {
+      "name": "idle",
+      "symbol": "spellgun_ammo_shadow_ground"
+    },
+    {
+      "name": "bullet_0",
+      "symbol": "spellgun_ammo_shadow_bullet",
+      "frame": 0,
+      "offset": [
+        0,
+        200
+      ]
+    },
+    {
+      "name": "bullet_1",
+      "symbol": "spellgun_ammo_shadow_bullet",
+      "frame": 1,
+      "offset": [
+        0,
+        200
+      ]
+    },
+    {
+      "name": "bullet_2",
+      "symbol": "spellgun_ammo_shadow_bullet",
+      "frame": 2,
+      "offset": [
+        0,
+        200
+      ]
+    },
+    {
+      "name": "bullet_3",
+      "symbol": "spellgun_ammo_shadow_bullet",
+      "frame": 3,
+      "offset": [
+        0,
+        200
+      ]
+    },
+    {
+      "name": "bullet_4",
+      "symbol": "spellgun_ammo_shadow_bullet",
+      "frame": 4,
+      "offset": [
+        0,
+        200
+      ]
+    },
+    {
+      "name": "bullet_5",
+      "symbol": "spellgun_ammo_shadow_bullet",
+      "frame": 5,
+      "offset": [
+        0,
+        200
+      ]
+    },
+    {
+      "name": "bullet_6",
+      "symbol": "spellgun_ammo_shadow_bullet",
+      "frame": 6,
+      "offset": [
+        0,
+        200
+      ]
+    },
+    {
+      "name": "bullet_7",
+      "symbol": "spellgun_ammo_shadow_bullet",
+      "frame": 7,
+      "offset": [
+        0,
+        200
+      ]
+    },
+    {
+      "name": "bullet_8",
+      "symbol": "spellgun_ammo_shadow_bullet",
+      "frame": 8,
+      "offset": [
+        0,
+        200
+      ]
+    },
+    {
+      "name": "bullet_9",
+      "symbol": "spellgun_ammo_shadow_bullet",
+      "frame": 9,
+      "offset": [
+        0,
+        200
+      ]
+    },
+    {
+      "name": "bullet_10",
+      "symbol": "spellgun_ammo_shadow_bullet",
+      "frame": 10,
+      "offset": [
+        0,
+        200
+      ]
+    },
+    {
+      "name": "bullet_11",
+      "symbol": "spellgun_ammo_shadow_bullet",
+      "frame": 11,
+      "offset": [
+        0,
+        200
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "image": "dark_shot_icon.png",
+      "out": "../../spellslinger/images/inventoryimages/spellgun_ammo_shadow",
+      "size": 64
+    }
+  ]
+}

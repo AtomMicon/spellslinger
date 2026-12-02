@@ -1,0 +1,22 @@
+{
+  "build": "swap_spellgun_lunarrifle",
+  "out": "../../spellslinger/anim/swap_spellgun_lunarrifle.zip",
+  "bank": "spellgun_lunarrifle",
+  "symbols": {
+    "swap_spellgun_lunarrifle": [
+      { "frame": 0, "dur": 9, "image": "moonshot.png", "pivot": "moonshot_pivot.png" }
+    ],
+    "swap_spellgun_lunarrifle_aim": [
+      { "frame": 0, "dur": 9, "image": "moonshot.png", "pivot": "moonshot_pivot.png", "rotate": -57 }
+    ],
+    "spellgun_lunarrifle_ground": [
+      { "frame": 0, "dur": 1, "image": "moonshot_ground.png", "pivot": "moonshot_ground_pivot.png" }
+    ]
+  },
+  "anims": [
+    { "name": "idle", "symbol": "spellgun_lunarrifle_ground" }
+  ],
+  "icons": [
+    { "image": "moonshot_icon.png", "out": "../../spellslinger/images/inventoryimages/spellgun_lunarrifle", "size": 64 }
+  ]
+}
