@@ -31,11 +31,11 @@ TUNING.SPELLGUN_AIM_SLOW     = GetModConfigData("aim_slow") or 1
 TUNING.SPELLGUN_FIRE_SLOW    = GetModConfigData("fire_slow") or "stop"
 TUNING.SPELLGUN_MELEE_DAMAGE = 17 -- удар прикладом (ЛКМ без прицеливания), прочность не тратит
 
--- Диагностика: пишет шаги в client_log.txt / server_log.txt с префиксом [Spellslinger]
+-- Диагностика: пишет шаги в client_log.txt / server_log.txt с префиксом [Don't Stop Shooting]
 TUNING.SPELLGUN_DEBUG = GetModConfigData("debug") == true
 local function Log(...)
     if TUNING.SPELLGUN_DEBUG then
-        print("[Spellslinger]", ...)
+        print("[Don't Stop Shooting]", ...)
     end
 end
 GLOBAL.rawset(GLOBAL, "SpellgunLog", Log)

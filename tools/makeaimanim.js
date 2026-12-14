@@ -1,4 +1,4 @@
-// Builds the Spellslinger aim pose: a copy of the vanilla "channelcast" (held item) pose in
+// Builds the Don't Stop Shooting aim pose: a copy of the vanilla "channelcast" (held item) pose in
 // which the arm holding the gun is straight and points where the character looks.
 //
 //   node makeaimanim.js <out.zip>

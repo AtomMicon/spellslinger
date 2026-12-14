@@ -1,4 +1,4 @@
-# Spellslinger
+# Don't Stop Shooting
 
 A Don't Starve Together mod by Atom Micon: four guns of gunpowder, gears, shadow and moon, drawn in the game's style.
 

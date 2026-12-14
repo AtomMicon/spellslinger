@@ -1,4 +1,4 @@
-# Translating Spellslinger
+# Translating Don't Stop Shooting
 
 All in-game text of the mod lives in one file:
 **[`spellslinger/scripts/spellgun_strings.lua`](spellslinger/scripts/spellgun_strings.lua)**

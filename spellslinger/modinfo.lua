@@ -1,4 +1,4 @@
-name = "Spellslinger"
+name = "Don't Stop Shooting"
 description = [[
 Gunpowder, gears and a little bit of nightmare.
 
@@ -15,7 +15,7 @@ Forge guns don't break for good: fix them with a repair kit.
 Mouse and keyboard only, no gamepad support yet.
 ]]
 author = "Atom Micon"
-version = "1.0.2"
+version = "1.0.3"
 
 icon_atlas = "modicon.xml"
 icon = "modicon.tex"
